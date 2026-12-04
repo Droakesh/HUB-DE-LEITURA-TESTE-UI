@@ -1,10 +1,15 @@
 /// <reference types="cypress"/> 
 import { faker } from '@faker-js/faker';
+import CadastroPage from '../support/pages/cadastro-page';
 
 describe('Funcionalidade: cadastro hub de leitura', () => {
 
     beforeEach(() => {
-        cy.visit('register.html')
+        CadastroPage.visitarpaginacadastro()
+    });
+
+    afterEach(() => {
+        cy.screenshot()
     });
 
     it('deve realizar o cadastro com sucesso usando JS', () => {
@@ -33,7 +38,7 @@ describe('Funcionalidade: cadastro hub de leitura', () => {
         cy.get('#user-name').should('contain', nome)
     });
     it('deve realizar o cadastro com sucesso usando comando customizado', () => {
-   let name = faker.person.fullName({ sex: 'male' })
+        let name = faker.person.fullName({ sex: 'male' })
         let email = `teste${Date.now()}@teste.com`
         cy.preenchercadastro(
             name,
@@ -45,4 +50,15 @@ describe('Funcionalidade: cadastro hub de leitura', () => {
         cy.url().should('include', '/dashboard')
 
     });
+
+    it('deve fazer cadastro com sucesso usando page object', () => {
+        let email = `teste${Date.now()}@teste.com`
+        CadastroPage.PreencherCadastro('Ryan Leal', email, '1198523523', 'senha123', 'senha123');
+        cy.url().should('include', '/dashboard')
+    });
+
+    it('deve validar mensagem ao cadastrar sem preencher nome', ()=> {
+    CadastroPage.PreencherCadastro('', 'teste@teste.com', '1198523523', 'senha123', 'senha123');
+    cy.get(':nth-child(1) > .invalid-feedback').should('contain', 'Nome deve ter pelo menos 2 caracteres')
+  });
 });

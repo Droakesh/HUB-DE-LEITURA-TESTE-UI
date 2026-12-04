@@ -4,14 +4,14 @@ import CadastroPage from '../support/pages/cadastro-page';
 
 describe('Funcionalidade: fluxo end-to-end do Hub de Leitura', () => {
 
+    beforeEach(() => {
+        CadastroPage.visitarpaginacadastro()   // 1. acessar cadastro
+    });
+
     it('deve cadastrar um usuário e fazer login com sucesso', () => {
-        // dados dinâmicos, guardados em variáveis para reusar no login
         const nome = faker.person.fullName()
         const email = faker.internet.email()
         const senha = 'Teste@123'
-
-        // 1. acessar cadastro
-        CadastroPage.visitarpaginacadastro()
 
         // 2. preencher e validar o cadastro
         cy.preenchercadastro(nome, email, '1198523523', senha, senha)
